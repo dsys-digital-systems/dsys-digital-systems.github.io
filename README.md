@@ -1,4 +1,4 @@
-###DSYS Inventory ERP
+##DSYS Inventory ERP
 
 Offline desktop app (Electron) for store management: inward, outward, stock, and parts allocated to projects, with Excel export, DOCX reports and a custom company logo. Built in the same design and architecture as the Purchase ERP.
 
@@ -40,7 +40,7 @@ Gallery
 <img width="1355" height="857" alt="image" src="https://github.com/user-attachments/assets/4f6d086c-a06c-4875-98ce-9e9c176e8b33" />
 <img width="1350" height="860" alt="image" src="https://github.com/user-attachments/assets/fda84ae0-23a6-461f-a752-401be4890fca" />
 
-###DSYS Purchase ERP
+##DSYS Purchase ERP
 
 Offline desktop app (Electron) for project-wise purchasing: part master, suppliers, purchase orders, BOM, custom PO PDF templates, and Excel / PDF reports. All data is stored locally in a single SQLite file.
 
