@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSYS – Store and Purchase ERP</title>
+
+<style>
+:root{--bg:#000;--card:#0d0d10;--hover:#141418;--line:#1c1c22;--line2:#2a2a33;--ink:#ededf0;--mut:#8a8a96;--pri:#8b5cf6;--pri2:#a78bfa;--priBg:rgba(139,92,246,.14);--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.logo{display:flex;flex-direction:column;line-height:1;gap:4px}
+.logo b{font-size:27px;font-weight:800;letter-spacing:.05em}
+.logo small{font-size:10.5px;font-weight:500;letter-spacing:.09em;color:var(--mut)}
+nav{display:flex;gap:18px;flex:1;color:var(--mut);font-size:14px}nav a:hover{color:var(--ink)}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:8px;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{background:var(--hover)}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}.pri:hover{background:#7c4de8;box-shadow:0 0 0 3px var(--priBg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.hero{padding:88px 0 64px;background:radial-gradient(circle at 1px 1px,#17171d 1px,transparent 0) 0 0/22px 22px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px;max-width:14em}
+.lead{color:var(--mut);font-size:18px;max-width:34em;margin:0 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}.sub{color:var(--mut);margin:0 0 32px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--mut);margin:0 0 14px;font-size:14.5px}
+.card ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.tag{font-size:12px;color:var(--pri2);background:var(--priBg);border-radius:99px;padding:2px 10px;display:inline-block;margin-bottom:10px}
+
+.box{max-width:460px;margin:0 auto}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 5px}
+input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:#000;color:var(--ink)}
+input:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px var(--priBg)}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1}.tabs .on{background:var(--priBg);border-color:var(--pri);color:var(--pri2)}
+
+.showcase{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feat button{width:100%;text-align:left;padding:12px 14px;border-radius:10px;background:transparent;border:1px solid var(--line)}
+.feat button b{display:block;font-size:15px}.feat button span{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.45}
+.feat button.on{border-color:var(--pri);background:var(--priBg)}
+.stage{perspective:1600px;padding:30px 10px 50px}
+.frame{--rx:7deg;--ry:-18deg;position:relative;border:1px solid var(--line2);border-radius:12px;background:#000;transform:rotateY(var(--ry)) rotateX(var(--rx));transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:-30px 40px 80px rgba(139,92,246,.22),0 0 0 1px #000}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;border:1px solid var(--line2);border-radius:12px;background:#08080a;z-index:-1}
+.frame::before{transform:translateZ(-36px) translate(14px,14px);opacity:.8}.frame::after{transform:translateZ(-72px) translate(28px,28px);opacity:.5}
+.frame .tb{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}.frame .tb i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.frame img{display:block;width:100%;height:auto;border-radius:0 0 11px 11px;transition:opacity .25s}
+.frame.swap{animation:swap .5s ease-out}
+@keyframes swap{from{transform:rotateY(40deg) rotateX(7deg) scale(.96)}}
+@media(max-width:900px){.showcase{grid-template-columns:1fr}.frame{--ry:-8deg;--rx:4deg}}
+@media(prefers-reduced-motion:reduce){.frame,.frame.swap{animation:none;transition:none}}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:720px){nav{display:none}.price{grid-template-columns:1fr}header .wrap{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.freeTag{display:inline-block;color:var(--ok);background:rgba(52,211,153,.12);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;margin-bottom:14px}
+.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.dl h3{margin:0 0 2px}.dl .ver{color:var(--mut);font-size:13px;margin:0 0 16px}
+.dl .btn{display:block;text-align:center;padding:11px 16px;font-weight:600}
+.dl .alts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.dl .alts a{color:var(--pri2)}.dl .alts a:hover{text-decoration:underline}
+.dlnote{border-left:3px solid var(--warn);padding:10px 14px;margin:18px 0 0;max-width:46em;color:var(--mut);font-size:14px;background:rgba(251,191,36,.05);border-radius:0 8px 8px 0}
+.dlnote b{color:var(--ink);font-weight:600}
+.dl .vfy{margin-top:14px;font-size:13px;color:var(--mut)}.dl .vfy summary{cursor:pointer;color:var(--pri2)}
+.dl .vfy code{display:block;margin:4px 0 8px;padding:6px 8px;background:#050507;border:1px solid var(--line);border-radius:6px;font:12px ui-monospace,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.dl .vfy p{margin:8px 0 0}
+.dl .fail{color:var(--mut);font-size:14px;margin:0}
+.pills{display:inline-flex;gap:6px;margin-bottom:22px}
+.pills button{flex:none;padding:6px 18px;font-size:13px}
+html{scroll-padding-top:84px}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.heroBg{position:absolute;top:50%;right:-5%;width:58%;aspect-ratio:16/10;pointer-events:none;
+  transform:translateY(-50%) perspective(1500px) rotateY(-16deg) rotateX(4deg);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%);mask-image:linear-gradient(to right,transparent 0,#000 28%)}
+.heroBg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;border:1px solid var(--line2);opacity:0;transition:opacity 1.4s ease}
+.heroBg img.on{opacity:.5}
+@media(max-width:900px){.heroBg{display:none}}
+@media(prefers-reduced-motion:reduce){.heroBg img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><b>DSYS</b><small>digital systems</small></a>
+  <nav><a href="#products">Products</a><a href="#screens">Screens</a><a href="#download">Download</a></nav>
+
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="heroBg" id="heroBg" aria-hidden="true"></div><div class="wrap">
+  <h1>Run purchasing and stores from one ERP suite.</h1>
+  <p class="lead">Desktop ERP apps for OEM manufacturers and workshops. Manage purchase orders and your store in one place. And the best part: they are free.</p>
+  <div class="row"><a class="btn pri" href="#download">Download free</a><a class="btn" href="#screens">See the screens</a></div>
+</div></div>
+
+<section id="products"><div class="wrap">
+  <h2>Products</h2><p class="sub">Each app works on its own and keeps working offline.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Desktop</span><h3>StoreERP</h3><p>Control what comes in, what goes out and what is left on the shelf.</p>
+      <ul><li>Inward and outward entries</li><li>Live stock and project-wise parts</li><li>Excel and DOCX reports with your logo</li></ul></div>
+    <div class="card"><span class="tag">Desktop</span><h3>PurchaseERP</h3><p>Raise project-wise purchase orders and print them on your own PO format.</p>
+      <ul><li>Part code generator</li><li>BOM with prices from the latest PO</li><li>PO PDF from your sample PDF</li></ul></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>See the apps in use</h2><p class="sub">Real screens from the apps. Choose an app, pick a feature, and move your mouse over the window to turn it.</p>
+  <div class="tabs pills" id="prod"></div>
+  <div class="showcase"><ul class="feat" id="feat"></ul>
+    <div class="stage" id="stage"><div class="frame" id="frame"><div class="tb"><i></i><i></i><i></i></div><img id="shot" alt="PurchaseERP screen" width="1280" height="720"></div></div></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <span class="freeTag">Free to download</span>
+  <h2>Download</h2><p class="sub">Pick your app and your system. The download starts straight away, with no account and no payment.</p><p class="sub">Company Details and logo can be updated in settings of app.</p>
+  <div class="dls" id="dls"></div>
+  <p class="dlnote" id="dlNote" hidden></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> DSYS - Digital Systems. StoreERP and PurchaseERP.</div></footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+$('#yr').textContent = new Date().getFullYear();
+
+// ---- downloads (served from your GitHub Releases) ----
+// Each app is versioned on its own. For every app the page shows the NEWEST published release that contains one of its
+// installers ("match" is tested against the file names). Add an app = add one line below. Optional per-app "repo" overrides REPO.
+const REPO = 'dsys-digital-systems/dsys-digital-systems.github.io';      // owner/name of the repository that holds the release
+const DOWNLOADS = [
+  { key: 'store',    name: 'StoreERP',    match: /StoreERP/i },
+  { key: 'purchase', name: 'PurchaseERP', match: /PurchaseERP/i },
+  // { key: 'newapp', name: 'NewApp', match: /NewApp/i },
+];
+const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const OS_LABEL = { win: 'Windows', mac: 'macOS', linux: 'Linux' };
+function detectOS() {
+  const u = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  const ua = navigator.userAgent || '';
+  if (/android|iphone|ipad|ipod/i.test(ua)) return null;   // desktop apps only
+  if (/win/i.test(u + ua)) return 'win';
+  if (/mac/i.test(u)) return 'mac';
+  if (/linux|x11/i.test(u + ua)) return 'linux';
+  return null;
+}
+function pickAssets(assets) {
+  const pick = (re, ok) => (assets || []).find((a) => re.test(a.name) && !/\.blockmap$|\.ya?ml$/i.test(a.name) && (!ok || ok(a)));
+  return {
+    win: pick(/\.exe$/i) || pick(/\.msi$/i) || pick(/\.zip$/i, (a) => /win/i.test(a.name)),
+    mac: pick(/\.dmg$/i) || pick(/\.zip$/i, (a) => /mac|darwin/i.test(a.name)),
+    linux: pick(/\.AppImage$/i) || pick(/\.deb$/i) || pick(/\.rpm$/i),
+  };
+}
+const mb = (n) => (n / 1048576 >= 10 ? Math.round(n / 1048576) : (n / 1048576).toFixed(1)) + ' MB';
+const relPromise = {};
+function releaseList(repo) {   // newest first; drafts and pre-releases are never offered to visitors
+  return relPromise[repo] || (relPromise[repo] = (async () => {
+    const k = 'rels:' + repo;
+    try { const c = JSON.parse(sessionStorage.getItem(k) || 'null'); if (c && Date.now() - c.t < 6e5) return c.d; } catch (_) {}
+    const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error('release lookup failed');
+    const d = (await r.json()).filter((x) => !x.draft && !x.prerelease);
+    try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch (_) {}
+    return d;
+  })());
+}
+const DL_NOTES = {
+  win: '<b>Windows may show "Windows protected your PC".</b> The installers are not code-signed yet, so Windows does not recognise the publisher. Select <b>More info</b>, then <b>Run anyway</b>.',
+  mac: '<b>macOS may say the app cannot be verified.</b> The app is not code-signed yet. Control-click the app, choose <b>Open</b>, then confirm.',
+};
+async function renderDownloads() {
+  const os = detectOS(), box = $('#dls');
+  if (DL_NOTES[os]) { $('#dlNote').innerHTML = DL_NOTES[os]; $('#dlNote').hidden = false; }
+  box.innerHTML = DOWNLOADS.map((d) => `<div class="card dl" id="dl-${d.key}"><h3>${d.name}</h3><p class="ver">Looking up the latest version…</p></div>`).join('');
+  await Promise.all(DOWNLOADS.map(async (d) => {
+    const el = $('#dl-' + d.key);
+    try {
+      let rel = null, a = null;
+      for (const r of await releaseList(d.repo || REPO)) {   // first (= newest) release that has this app's installer
+        const x = pickAssets((r.assets || []).filter((y) => d.match.test(y.name)));
+        if (Object.values(x).some(Boolean)) { rel = r; a = x; break; }
+      }
+      if (!rel) throw new Error('no release for this app');
+      const have = Object.keys(a).filter((k) => a[k]);
+      if (!have.length) throw new Error('no installers in release');
+      const main = a[os] ? os : have[0];
+      const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      const alts = have.filter((k) => k !== main).map((k) => `<a href="${a[k].browser_download_url}" download>${OS_LABEL[k]} (${mb(a[k].size)})</a>`).join('');
+      el.innerHTML = `<h3>${d.name}</h3><p class="ver">Version ${(a[main].name.match(/\d+\.\d+\.\d+/) || [rel.tag_name])[0]}${date ? ' · ' + date : ''}${os ? '' : ' · open this page on a computer to install'}</p>
+        <a class="btn pri" href="${a[main].browser_download_url}" download>Download for ${OS_LABEL[main]} · ${mb(a[main].size)}</a>
+        ${alts ? `<div class="alts"><span>Also for:</span>${alts}</div>` : ''}
+        ${a[main].digest ? `<details class="vfy"><summary>Verify this download</summary><p>SHA-256 of ${esc(a[main].name)}:</p><code>${esc(String(a[main].digest).replace(/^sha256:/, ''))}</code><p>On Windows, run <code>Get-FileHash .\\${esc(a[main].name)}</code> in PowerShell and compare.</p></details>` : ''}`;
+    } catch (_) {
+      el.innerHTML = `<h3>${d.name}</h3><p class="fail">The download list could not load right now. <a href="https://github.com/${d.repo || REPO}/releases" style="color:var(--pri2)">Get the latest version here</a>.</p>`;
+    }
+  }));
+}
+renderDownloads();
+// faint slideshow behind the hero (public screenshots only)
+(function () {
+  const bg = $('#heroBg'); if (!bg) return;
+  ['purchase-dashboard', 'store-dashboard', 'purchase-orders', 'store-stock', 'purchase-reports', 'store-inward'].forEach((n) => {
+    const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = 'img/' + n + '.jpg'; i.onerror = () => i.remove(); bg.appendChild(i);
+  });
+  let k = 0; if (bg.firstChild) bg.firstChild.classList.add('on');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  setInterval(() => {
+    const live = [...bg.children]; if (live.length < 2) return;
+    live.forEach((x) => x.classList.remove('on')); k = (k + 1) % live.length; live[k].classList.add('on');
+  }, 4500);
+})();
+// in-page links always scroll to their section (clear of the sticky header)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  history.replaceState(null, '', '#' + id);
+});
+const PRODS={
+ purchase:{name:'PurchaseERP',shots:[
+  ['purchase-dashboard','Dashboard','Parts, suppliers, open POs and this month\u2019s purchase value at a glance.'],
+  ['purchase-orders','Purchase orders','Raise project-wise POs, issue them, mark them received and print the PDF.'],
+  ['purchase-parts','Part master','Your own part codes, rates and make, with a preferred supplier for each part.'],
+  ['purchase-supplier','Suppliers','GSTIN, PAN, MSME and bank details are kept once and filled into every PO.'],
+  ['purchase-projects','Projects','Every PO belongs to a project. See PO count and value for each one.'],
+  ['purchase-reports','Reports','Project, supplier and part-wise reports. Export to Excel or PDF with your logo.']]},
+ store:{name:'StoreERP',shots:[
+  ['store-dashboard','Dashboard','Items, stock value, low and out-of-stock counts, recent transactions and a reorder list.'],
+  ['store-items','Items and parts','Item codes with category, HSN, default GST, minimum stock and rack or bin location.'],
+  ['store-inward','Inward (GRN)','Record goods received against a PO or invoice, with rate, discount and GST on each line.'],
+  ['store-outward','Outward and issue','Issue parts to a project and see the available quantity before you save.'],
+  ['store-returns','Returns','Take unused parts back from a project and put them back into stock.'],
+  ['store-stock','Stock','Live balance is inward plus returns, less issues. Export to Excel or DOCX.']]},
+};
+const frame=$('#frame'),shot=$('#shot'),stage=$('#stage');
+shot.onerror=()=>{ if(!shot.dataset.tried){ shot.dataset.tried='1'; shot.src=PRODS[prod].shots[cur][0]+'.jpg'; } };
+let prod='purchase',cur=0;
+$('#prod').innerHTML=Object.keys(PRODS).map(k=>`<button type="button" data-k="${k}">${PRODS[k].name}</button>`).join('');
+function build(){
+  document.querySelectorAll('#prod button').forEach(b=>b.classList.toggle('on',b.dataset.k===prod));
+  $('#feat').innerHTML=PRODS[prod].shots.map((s,i)=>`<li><button type="button" data-i="${i}"><b>${s[1]}</b><span>${s[2]}</span></button></li>`).join('');
+  pick(0);
+}
+function pick(i){
+  const S=PRODS[prod].shots[i]; cur=i;
+  document.querySelectorAll('#feat button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  shot.dataset.tried='';shot.src='img/'+S[0]+'.jpg'; shot.alt=PRODS[prod].name+' '+S[1]+' screen';
+  frame.classList.remove('swap'); void frame.offsetWidth; frame.classList.add('swap');
+}
+$('#feat').onclick=(e)=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('#prod').onclick=(e)=>{const b=e.target.closest('button');if(b){prod=b.dataset.k;build()}};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  stage.onmousemove=(e)=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    frame.style.setProperty('--ry',(-18+x*26)+'deg');frame.style.setProperty('--rx',(7-y*16)+'deg')};
+  stage.onmouseleave=()=>{frame.style.removeProperty('--ry');frame.style.removeProperty('--rx')};
+}
+build();
+
+</script>
+</body>
+</html>
